@@ -89,7 +89,7 @@ ThreadLocalize::ThreadLocalize(obvious::TsdGrid* grid, ThreadMapping* mapper, co
 
   _node->declare_parameter<std::string>(_robotName + "tf_laser_frame", _robotName + "laser");
   _node->declare_parameter<std::string>(_robotName + "tf_odom_frame", _robotName + "odom");
-  _node->declare_parameter<std::string>(_robotName + "tf_footprint_frame", _robotName + "base_footprint");
+  _node->declare_parameter<std::string>(_robotName + "tf_footprint_frame", _robotName + "base_link");
 
   try {
     // Only declare if not declared yet.
@@ -615,13 +615,13 @@ void ThreadLocalize::sendTransform(obvious::Matrix* T)
   _tf.child_frame_id = _tfOdomFrameId;
   _tf.header.frame_id = _tfMapFrameId;
 
-  // Correction of laser to base_footprint.
+  // Correction of laser to base_link.
   try {
     geometry_msgs::msg::TransformStamped tf_transform = _tf_buffer->lookupTransform(
       _tfLaserFrameId, _tfFootprintFrameId, tf2::TimePointZero
     );
     
-    // Transform is available. Add to pose the transformation between laser and base_footprint.
+    // Transform is available. Add to pose the transformation between laser and base_link.
     tf2::Transform t_laser_to_base_link;
     tf2::fromMsg(tf_transform.transform, t_laser_to_base_link);
     tf2::Transform t_map_base_link;
@@ -632,7 +632,7 @@ void ThreadLocalize::sendTransform(obvious::Matrix* T)
     // _tf.header.frame_id = _tfMapFrameId;
   }
   catch (const tf2::TransformException & ex) {
-    // No transform available. Skip transforming into base_footprint.
+    // No transform available. Skip transforming into base_link.
     RCLCPP_INFO(_node->get_logger(), "No transfrom from laser to footprint available.");
     RCLCPP_INFO(_node->get_logger(), "Exception = %s", ex.what());
 
@@ -657,7 +657,7 @@ void ThreadLocalize::sendTransform(obvious::Matrix* T)
     _tf.transform = tf2::toMsg(pose);        
   }
   catch (const tf2::TransformException & ex) {
-    // No transform available. Skip transforming into base_footprint.
+    // No transform available. Skip transforming into base_link.
     RCLCPP_INFO(_node->get_logger(), "No transfrom from footprint to odom available.");
     RCLCPP_INFO(_node->get_logger(), "Exception = %s", ex.what());
     // return;

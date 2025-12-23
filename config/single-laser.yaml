@@ -29,7 +29,7 @@
     ransac_ctrlset_size: 180
     ransac_eps_thresh: 0.15
     ransac_trials: 50
-    tf_laser_frame: laser
+    tf_laser_frame: link
     tf_map_frame: map
     tf_odom_frame: odom
     trials: 100

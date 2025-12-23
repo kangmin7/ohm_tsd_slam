@@ -412,7 +412,7 @@ private:
    */
   geometry_msgs::msg::TransformStamped _tf;
   /**
-   * ROS tf Transform from base_footprint to laser
+   * ROS tf Transform from base_link to laser
    */
   tf2::Transform _tfLaser;
   /**

@@ -34,7 +34,7 @@
     sigphi: 0.05235987755982989
     sizeControlSet: 360
     tf_base_frame: map
-    tf_footprint_frame: base_footprint
+    tf_footprint_frame: base_link
     trials: 100
     truncation_radius: 3
     ude_odom_rescue: false

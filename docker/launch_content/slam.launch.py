@@ -33,7 +33,7 @@ def generate_launch_description():
       executable='static_transform_publisher',
       arguments=[
         '0.3', '0', '0', '1.570796327', '0', '0',
-        'eduard/blue/base_footprint',
+        'eduard/blue/base_link',
         'eduard/blue/laser'
       ]
     )
@@ -43,7 +43,7 @@ def generate_launch_description():
       arguments=[
         '1', '2', '0', '1', '0', '0',
         'odom',
-        'base_footprint'
+        'base_link'
       ]
     )     
 

@@ -43,7 +43,7 @@
     sizeControlSet: 140
     tf_base_frame: map
     tf_child_frame: laser
-    tf_footprint_frame: base_footprint
+    tf_footprint_frame: base_link
     trials: 100
     truncation_radius: 3
     ude_odom_rescue: false

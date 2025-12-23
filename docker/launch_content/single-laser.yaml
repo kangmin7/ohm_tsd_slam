@@ -32,7 +32,7 @@
     tf_laser_frame: eduard/blue/laser
     tf_map_frame: map
     tf_odom_frame: eduard/blue/odom
-    tf_footprint_frame: eduard/blue/base_footprint    
+    tf_footprint_frame: eduard/blue/base_link    
     trials: 100
     truncation_radius: 3
     ude_odom_rescue: false

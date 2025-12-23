@@ -32,7 +32,7 @@ OdometryAnalyzer::OdometryAnalyzer(obvious::TsdGrid& grid, const std::shared_ptr
   node->declare_parameter<double>("max_velocity_lin", TRNS_VEL_MAX);
 
   node->declare_parameter<std::string>("tf_odom_frame", "odom");
-  node->declare_parameter<std::string>("tf_footprint_frame", "base_footprint");
+  node->declare_parameter<std::string>("tf_footprint_frame", "base_link");
   node->declare_parameter<std::string>("tf_child_frame", "laser");
 
   // odom rescue
@@ -81,7 +81,7 @@ void OdometryAnalyzer::odomRescueInit()
 	  exit(EXIT_FAILURE);
   }
 
-  RCLCPP_INFO(_node->get_logger(), "Received static base_footprint to laser tf for odom rescue.");
+  RCLCPP_INFO(_node->get_logger(), "Received static base_link to laser tf for odom rescue.");
   tf2::fromMsg(_tfReader, _tfLaser);
 	obvious::Matrix tfLaserMatrix = tfToObviouslyMatrix3x3(_tfLaser);
 	std::cout << __PRETTY_FUNCTION__ << "tfLaserMatrix = \n" << std::endl;
